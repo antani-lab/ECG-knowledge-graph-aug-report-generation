@@ -54,7 +54,6 @@ Create code and notebooks in `graph_reasoning/bidirectional_retrieval/`. Write o
     packets/<cohort>/
     generations/<cohort>/<generator>/<mode_budget>/
     evaluation/<cohort>/
-    review/<cohort>/
 ```
 
 Record checksums for the parent graph freeze, model checkpoints, manifests, feature protocols, candidate extractors, lab mapping and new code. Do not overwrite `config.json`, previous report runs, frozen cohorts or trained weights. A changed protocol, checkpoint, input pool or prompt requires a new run version.
@@ -242,17 +241,15 @@ Also report recall, Hamming accuracy on known labels, omission rate, reference-d
 
 Before full scoring, manually audit extraction on a fixed blinded sample spanning all models and arms, including base Llama's previously near-zero scores. Check refusals, generic text, synonym coverage, negation, copied references and contradictions. Freeze any parser corrections and rescore all comparable arms consistently. Parser development on test outputs makes those results exploratory.
 
-### 10.2 Text quality and clinical review
+### 10.2 Text quality
 
 Compute ROUGE-L only where independent human/reference report text exists. Shaoxing diagnosis codes are not narrative reference reports; do not create template reports and present ROUGE against them as report-quality validation.
-
-Use blinded ECG-qualified reviewers to rate clinically significant incorrect assertions, omissions and overall report quality. Prepare identical sampled queries across arms/models, randomized report IDs, private linkage and explicit reviewer instructions. Prespecify independent review and adjudication. Record image interpretability and reviewer qualifications.
 
 ### 10.3 Retrieval quality
 
 Measure eligibility, duplicate removal, reverse-support coverage, unique reference patients, retrieval latency and source attribution completeness for all queries.
 
-Calculate MRR/nDCG only if independently defined relevance judgments exist. Nearest-neighbor rank or successful return paths are not ground-truth relevance. Sample candidate pools for blinded clinical relevance review where practical. Use a random/shuffled reverse-link control to quantify how much consistency can occur by chance; do not use its results to retune test thresholds.
+Calculate MRR/nDCG only if independently defined relevance judgments exist. Nearest-neighbor rank or successful return paths are not ground-truth relevance. Use a random/shuffled reverse-link control to quantify how much consistency can occur by chance; do not use its results to retune test thresholds.
 
 ### 10.4 Missingness, failures and uncertainty
 
@@ -275,7 +272,7 @@ These names are reserved for new files under `bidirectional_retrieval/`; they do
 | `BR02_forward_and_reverse_retrieval.ipynb` | ECG anchors, CXR expansion, reverse search and rank fusion | Per-query retrieval JSON; complete or explicit failure status for every query |
 | `BR03_graph_inference_and_packets.ipynb` | Frozen graph subgraphs, conflicts, graph control, arm-specific selection and formatting | Candidate pool, local graph, prompt packets, provenance and budget audits |
 | `BR04_generate_reports.ipynb` | Select one generator per appropriate virtual environment; pilot then resumable run | Durable report journal, protocol, token usage, diagnostics and coverage |
-| `BR05_evaluate_and_prepare_review.ipynb` | Independent labels, supported text metrics, paired comparisons and blinded forms | Per-report scores, summaries, intervals, failure analysis, PUBLIC/PRIVATE review bundles |
+| `BR05_evaluate.ipynb` | Independent labels, supported text metrics, paired comparisons | Per-report scores, summaries, intervals, failure analysis |
 
 Before coding, confirm the MIMIC-CXR candidate extraction file and its row linkage. Reuse Experiment 4's verified lab mapping and bank metadata where appropriate, but do not import its learned multimodal projection and describe it as raw HuBERT/RAD-DINO matching.
 
@@ -296,7 +293,7 @@ Required tests before a full run:
 - Empty query concepts, no graph support and insufficient eligible candidates produce documented fallbacks.
 - Fallback: retain available forward/bidirectional evidence with graph support marked absent; use fewer than k_CXR references if necessary, never invent them. Record every affected query.
 - Interruption/resume produces the same completed outputs without duplicate successful cases.
-- Reviewer exports omit model/arm labels and query reference targets.
+
 
 ## 13. Decision gates and immediate work
 
@@ -306,7 +303,7 @@ Required tests before a full run:
 
 **Gate 3 — Generation pilot:** run a small fixed validation sample across all arms for each model. Resolve formatting, context and completion problems without consulting test performance. Freeze the protocol afterward.
 
-**Gate 4 — Internal comparison:** report D–C, C–B and completion rates, with parser and clinical-review limitations. Do not describe the already examined internal dataset as a new confirmatory test.
+**Gate 4 — Internal comparison:** report D–C, C–B and completion rates, with parser limitations. Do not describe the already examined internal dataset as a new confirmatory test.
 
 **Gate 5 — External evaluation:** apply the unchanged protocol to the prespecified Shaoxing sample. Freeze external label mapping before scoring and prohibit graph/encoder adaptation.
 

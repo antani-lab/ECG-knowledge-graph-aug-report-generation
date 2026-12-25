@@ -1,5 +1,7 @@
 # Notebook execution order
 
+For the current paper, start with the [public analysis checks](../paper/README.md). The notebooks below prepare the original five main arms. The two prompt controls are separate matched comparisons. Run them only after constructing and validating the generator-specific Pool and Graph prompts.
+
 ## Foundation at repository root
 
 Use the original artifacts if already available and provenance-compatible. To reconstruct the preparation workflow:
@@ -49,13 +51,9 @@ BR02 → BR03 → BR03A → BR04B → BR05A Section A.
 
 The manuscript external base-Llama analysis uses the later `nonthinking_t1024` run. Preserve but exclude its earlier `nonthinking_t384` run. PULSE and ECG-Instruct retain 384; Qwen retains 1,024. This difference is part of the protocol and must be disclosed.
 
-## Human review
+## Matched prompt controls and paper analyses
 
-The original `experiment02/clinical_review` helpers and import notebooks are included. Supply your own completed generation artifacts and clinician assessments; participant records are not distributed.
-
-BR07 (internal) or BR07S (external) → BR07A independent-interpretation import → BR08 report release → BR08S rating-form export (external) → BR08A/BR08AS rating import → BR08C adjudication-form export → BR08B/BR08BS/BR08D matching import → BR09 analysis.
-
-Choose the version of each import notebook matching the form schema. Keep one `REVIEW_DIR` and `REVIEW_VERSION` throughout each package. A second model pair uses a new package. Record the reviewer's real expertise/involvement, randomize anonymous report review, and freeze independent interpretations before releasing reports. Same-reviewer adjudication is a second review pass, not inter-rater validation.
+Use the [paper workflow](../paper/README.md#optional-control-generation) for the two additional arms. Keep the original matched five-arm and four-arm populations separate.
 
 ## Resumption
 

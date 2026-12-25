@@ -37,3 +37,23 @@ adjudications/
 .cache/
 hf_cache/
 validation_reports/
+
+# Keep research archives, populated forms and replay outputs outside Git.
+*.zip
+*.tar.gz
+*.docx
+*.pdf
+*.png
+!paper/workflow.png
+*.html
+private_*
+ECG_ratings_*.json
+ECG_blind_pg_*.json
+*_vs_human.csv
+pg80_*.csv
+inputs/
+journals/
+rescored/
+qwen_diagnostics/
+rep.txt
+*.jsonl.interrupted.*

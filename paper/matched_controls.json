@@ -1,0 +1,386 @@
+[
+  {
+    "model": "pulse",
+    "contrast": "bidirectional_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.24186734262779888,
+    "ci95": [
+      0.2120828052386988,
+      0.27123996620194335
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "pulse",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.18969159273341782,
+    "ci95": [
+      -0.21863645965356993,
+      -0.15885086607520066
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "pulse",
+    "contrast": "graph_selection_only_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.0063371356147021544,
+    "ci95": [
+      -0.0019011406844106464,
+      0.015209125475285171
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.17691154422788605,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.5307346326836582
+  },
+  {
+    "model": "pulse",
+    "contrast": "bidirectional_graph_minus_graph_selection_only",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.045838614279678926,
+    "ci95": [
+      0.028305872412336293,
+      0.06548901563160116
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "pulse",
+    "contrast": "bidirectional_shuffled_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.2348964934516265,
+    "ci95": [
+      0.20532319391634982,
+      0.26446979298690326
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "pulse",
+    "contrast": "selection_by_text_interaction",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.2355302070130967,
+    "ci95": [
+      0.20574038867765101,
+      0.2659484579636671
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "bidirectional_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.042935702199661585,
+    "ci95": [
+      -0.06006768189509306,
+      -0.0266497461928934
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.08291032148900168,
+    "ci95": [
+      0.06260575296108291,
+      0.1034263959390863
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "graph_selection_only_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.004441624365482234,
+    "ci95": [
+      -0.0038071065989847717,
+      0.012690355329949238
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.39480259870064965,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.5337331334332833
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "bidirectional_graph_minus_graph_selection_only",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.03553299492385787,
+    "ci95": [
+      0.021573604060913704,
+      0.050777284263959305
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "bidirectional_shuffled_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.036047497879558944,
+    "ci95": [
+      -0.052798982188295165,
+      -0.019508057675996605
+    ],
+    "patients": 786,
+    "paired_queries": 786,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_ecg",
+    "contrast": "selection_by_text_interaction",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.04737732656514382,
+    "ci95": [
+      -0.06598984771573604,
+      -0.029605541455160773
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_base",
+    "contrast": "bidirectional_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.004123263888888889,
+    "ci95": [
+      -0.018012152777777776,
+      0.025396050347222192
+    ],
+    "patients": 768,
+    "paired_queries": 768,
+    "p_value": 0.7161419290354822,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.7161419290354822
+  },
+  {
+    "model": "llama_base",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.039496527777777776,
+    "ci95": [
+      0.020616319444444444,
+      0.05902777777777777
+    ],
+    "patients": 768,
+    "paired_queries": 768,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_base",
+    "contrast": "graph_selection_only_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.008463541666666666,
+    "ci95": [
+      -0.017578125,
+      0.0006510416666666666
+    ],
+    "patients": 768,
+    "paired_queries": 768,
+    "p_value": 0.08695652173913043,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.34782608695652173
+  },
+  {
+    "model": "llama_base",
+    "contrast": "bidirectional_graph_minus_graph_selection_only",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.052083333333333336,
+    "ci95": [
+      0.033854166666666664,
+      0.07096354166666667
+    ],
+    "patients": 768,
+    "paired_queries": 768,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "llama_base",
+    "contrast": "bidirectional_shuffled_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.0013123359580052493,
+    "ci95": [
+      -0.021653543307086614,
+      0.024934383202099737
+    ],
+    "patients": 762,
+    "paired_queries": 762,
+    "p_value": 0.9485257371314343,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.9485257371314343
+  },
+  {
+    "model": "llama_base",
+    "contrast": "selection_by_text_interaction",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.012586805555555558,
+    "ci95": [
+      -0.01150173611111111,
+      0.03602430555555556
+    ],
+    "patients": 768,
+    "paired_queries": 768,
+    "p_value": 0.3148425787106447,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.3148425787106447
+  },
+  {
+    "model": "qwen38",
+    "contrast": "bidirectional_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.09644670050761421,
+    "ci95": [
+      -0.12436548223350254,
+      -0.06725888324873096
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "qwen38",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.16878172588832488,
+    "ci95": [
+      0.13388324873096447,
+      0.20433058375634508
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "qwen38",
+    "contrast": "graph_selection_only_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.01015228426395939,
+    "ci95": [
+      -0.005710659898477157,
+      0.0266497461928934
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.26686656671664166,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.5337331334332833
+  },
+  {
+    "model": "qwen38",
+    "contrast": "bidirectional_graph_minus_graph_selection_only",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": 0.06218274111675127,
+    "ci95": [
+      0.031091370558375634,
+      0.09390862944162437
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "qwen38",
+    "contrast": "bidirectional_shuffled_graph_minus_pool_query_candidates",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.09390862944162437,
+    "ci95": [
+      -0.12246192893401016,
+      -0.06533946700507623
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "qwen38",
+    "contrast": "selection_by_text_interaction",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.1065989847715736,
+    "ci95": [
+      -0.13959390862944163,
+      -0.07360406091370558
+    ],
+    "patients": 788,
+    "paired_queries": 788,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  }
+]

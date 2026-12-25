@@ -1,0 +1,34 @@
+[
+  {
+    "model": "pulse",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "matched_complete",
+    "metric": "recall",
+    "mean": -0.18969159273341782,
+    "ci95": [
+      -0.21863645965356993,
+      -0.15885086607520066
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  },
+  {
+    "model": "pulse",
+    "contrast": "pool_query_candidates_minus_bidirectional_pool",
+    "subset": "completion_sensitive",
+    "metric": "recall",
+    "mean": -0.18969159273341782,
+    "ci95": [
+      -0.21863645965356993,
+      -0.15885086607520066
+    ],
+    "patients": 789,
+    "paired_queries": 789,
+    "p_value": 0.0004997501249375312,
+    "p_method": "paired patient sign-flip Monte Carlo; assumes sign symmetry under null",
+    "p_holm_four_models": 0.001999000499750125
+  }
+]

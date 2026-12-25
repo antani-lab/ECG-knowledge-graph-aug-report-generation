@@ -1,0 +1,14 @@
+Read reports without model/arm identities or parser predictions. Select all explicitly positive concepts; use [] for none, never leave null. Also mark uncertainty and contradictions. This audits what the text asserts, not whether the ECG diagnosis is correct. A positive mention counts even if contradicted, matching the frozen parser definition; record contradiction separately. Date each review. Do not change IDs or report text. Vocabulary:
+normal_ecg
+atrial_fibrillation
+atrial_flutter
+tachycardia
+bradycardia
+conduction_abnormality
+ventricular_hypertrophy
+ischemia
+infarction
+paced_rhythm
+low_voltage
+qt_abnormality
+The targeted sample is analyzed separately from the balanced 200-report sample.

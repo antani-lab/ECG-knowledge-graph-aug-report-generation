@@ -1,0 +1,3 @@
+# Preserve the checksum of the frozen text parser and standard CSV line endings.
+paper/parser_v1.py text eol=lf whitespace=-blank-at-eof
+paper/*.csv whitespace=cr-at-eol

@@ -1,117 +1,82 @@
-# Knowledge graph-based multimodal augmentation for electrocardiogram report generation
+# Prompt Content and Reference Selection in Knowledge Graph–Augmented ECG Reporting
 
-**Authors:** Zhaohui Liang, Niccolo Marini, Sivaramakrishnan Rajaraman, Zhiyun Xue and Sameer Antani*
+[Study results](paper/RESULTS.md) · [Reproduction guide](paper/README.md) · [Notebook run order](docs/RUN_ORDER.md) · [Data and environments](docs/DATA_AND_ENVIRONMENTS.md)
 
-Division of Intramural Research (DIR), National Library of Medicine (NLM), National Institutes of Health (NIH), Bethesda, MD, USA
-
-\* Corresponding author.
-
-Companion research code for the manuscript **Knowledge graph-based multimodal augmentation for electrocardiogram report generation**.
+Research code for the SIGIR 2027 short-paper manuscript. The study compares seven experimental arms across four frozen ECG report generators.
 
 ## Abstract
 
-### Aims
+Electrocardiograms (ECGs) and chest radiographs (CXRs) from the same admission show which findings recur together. When these associations guide ECG reporting, recall gains may reflect better retrieval or extra query information in the prompt. We combined forward and reverse similarity ranks to retrieve CXRs through admission-linked ECG–CXR pairs. A knowledge graph reranked CXRs and linked findings that PULSE-7B extracted from the query ECG to findings on selected CXRs. Four frozen generators each reported on 768–789 matched external ECGs. Controls included shuffled labels, graph-selected references without association text and unlinked query findings with graph-free retrieval. In archived paired summaries, reranking alone changed recall by −0.85 to +1.02 percentage points relative to bidirectional retrieval. All 95% intervals included zero. Adding association text to fixed references raised recall by 3.55–6.22 points. Unlinked findings changed recall by −18.97 to +16.88 points and shuffling by at most 0.70 points. Bradycardia-only ECGs accounted for 63–96% of the combined gain from reranking and text. Among the remaining ECGs, only Qwen’s unadjusted interval excluded zero. The gains point to prompt content, but the value of specific links remains unclear. Evaluations should hold query information constant and report recall by diagnosis.
 
-Retrieval-augmented language models can draft electrocardiogram reports, but added reference material may help or distract and is rarely traceable. We evaluated whether organizing multimodal reference context with a training-derived knowledge graph improves recovery of documented electrocardiogram diagnoses across generators.
+## Multimodal retrieval and report generation
 
-### Methods and results
+![An ECG query retrieves admission-linked reference images. A knowledge graph contributes to both reference ranking and the text presented to four generators. The lower panel shows how co-occurrence counts define eligible links.](paper/workflow.png)
 
-An electrocardiogram-only query retrieved admission-aligned electrocardiogram, chest radiograph and laboratory findings from other patients; a frozen co-occurrence graph guided reference selection and supplied attributed associations. Five prompting arms, from no retrieved context to graph-supported and concept-shuffled context, were tested in four vision-language report generators, two fine-tuned on electrocardiogram data and two general-purpose, on 750 internal and 1,000 external electrocardiograms. Relative to retrieval without the graph, graph augmentation increased an internal finding-recovery score by 0.04 and 0.11 in the general-purpose generators and increased external recall of documented diagnoses in all four generators by 3.9 to 7.2 percentage points, each significant after correction for multiple comparisons. Gains over generation without retrieved context were small for the fine-tuned generators, and the original graph did not outperform the shuffled control. A human reviewer with 11 years of clinical experience assessed 160 reports: clinically significant errors decreased for some generators, omissions and acceptability changed inconsistently, and most reports required modification.
+## What the controls show
 
-### Conclusion
+On 768–789 matched external ECGs per generator, the archived four-arm comparisons show that **adding the association line to fixed references increased measured recall by 3.55–6.22 percentage points**. Changing the selection alone had a smaller, inconsistent effect. The line includes a machine reading of the query, so this comparison cannot isolate the value of individual ECG–CXR links.
 
-Knowledge graph-based organization of multimodal reference context improved recovery of documented electrocardiogram diagnoses relative to retrieval alone and made the evidence behind generated statements inspectable; the value of the specific associations and clinical benefit remain unproven. The approach suits drafting support under physician over-read, pending a blinded multi-reader study.
+| Comparison | What changes | Recall difference across four generators |
+| --- | --- | ---: |
+| Sel. − Pool | Reference selection with no association line | −0.85 to +1.02 pp |
+| Graph − Sel. | Association text with the selected references fixed | +3.55 to +6.22 pp |
+| Pool + Q − Pool | Unlinked query findings with Pool references fixed | −18.97 to +16.88 pp |
+| Graph − Shuf. | Assignment of concept labels in the five-arm experiment | −0.57 to +0.70 pp |
 
-## Code overview
+**Case mix matters.** In the separate five-arm comparison, ECGs with bradycardia as their only mapped diagnosis accounted for 63–96% of the net Graph minus Pool gain. Once these ECGs were excluded, only Qwen's unadjusted 95% interval excluded zero. Under the replacement parser, image-only macro recall exceeded all retrieval arms for both ECG-tuned generators. [Full tables and intervals](paper/RESULTS.md) · [Parser and rhythm audits](paper/audit_results.md)
 
-An ECG query retrieves aligned ECG–CXR–laboratory reference admissions from Symile. Their CXR embeddings retrieve MIMIC-CXR references. Reverse retrieval checks consistency with the query ECG, and a training-derived co-occurrence graph supports reference ranking and attributed prompt context. Frozen generators produce ECG reports under five matched prompting arms.
+## Run the public checks
 
-**Release status:** source-code release with CPU tests and sanitized notebook templates. Real-data replication requires separately obtained datasets, encoder features, checkpoint revisions and frozen preparation artifacts. The original `clinical_review/` helpers are included for package preparation, independent interpretation, report ratings, same-reviewer adjudication and analysis. See [reproducibility status](docs/REPRODUCIBILITY.md). No patient data, reports, reviewer records or model weights are included.
-
-## Methods in brief
-
-| Arm | Evidence supplied |
-|---|---|
-| `sensor_only` | Query ECG image |
-| `forward_pool` | Query image plus aligned Symile references and forward-selected CXR findings |
-| `bidirectional_pool` | Forward/reverse consistency selects the reference context |
-| `bidirectional_graph` | Adds graph-supported selection and attributed association text |
-| `bidirectional_shuffled_graph` | Same graph procedure after a fixed semantic permutation within modality/polarity groups |
-
-The graph consists of modality–concept–polarity nodes and undirected co-occurrence edges with distinct-patient/admission support. Present ECG–CXR associations supported by at least two training patients contribute to retrieval. Laboratory percentiles enter reference context; they are not graph nodes or clinical reference ranges. The main Experiment 02 selector is deterministic and **does not train a GNN**. Earlier GraphSAGE/graph-transformer development is retained only as foundation/legacy code where required to reconstruct frozen artifacts.
-
-The principal comparison is `bidirectional_graph` versus `bidirectional_pool`. It measures the combined selection/context contribution. Co-occurrence and reverse similarity do not establish causal relationships. Retrieved observations belong to other patients, not the query patient.
-
-## Generators
-
-| Key | Configured checkpoint | Primary output token limit |
-|---|---|---|
-| `pulse` | `PULSE-ECG/PULSE-7B` | 384 |
-| `llama_ecg` | `convaiinnovations/ECG-Instruct-Llama-3.2-11B-Vision` | 384 |
-| `llama_base` | `meta-llama/Llama-3.2-11B-Vision-Instruct` | 384 internal; 1,024 external post hoc run |
-| `qwen38` | `Qwen/Qwen3.8-27B` | 1,024 |
-
-Primary generation disables thinking. These are the IDs configured in source, not independent proof of the weights loaded in a historical run. Preserve downloaded commit revisions and generation protocols. Each checkpoint has its own access conditions and license.
-
-## Repository layout
-
-- Root notebooks and Python helpers: Symile preparation, independent targets, candidate extraction, legacy frozen banks/graph, and external ECG quality control/encoding.
-- `experiment02/BR*.ipynb`: retrieval, guarded generation, automated evaluation and clinical workflow notebooks.
-- `experiment02/extensions/`: leakage checks, context fitting, immutable query image archives, extraction recovery and optional k-sensitivity.
-- `docs/RUN_ORDER.md`: recommended manuscript workflow and alternatives.
-- `docs/DATA_AND_ENVIRONMENTS.md`: required inputs, paths, environments and external assets.
-- `docs/REPRODUCIBILITY.md`: missing components, public-copy changes and test scope.
-- `docs/source_manifest.json`: original/release file hashes.
-
-Keep this directory structure: Experiment 02 imports the parent helpers. Run root notebooks with the repository root as the working directory; run BR notebooks inside `experiment02`.
-
-## Installation and configuration
-
-Use separate Python virtual environments, not one combined model environment:
+With Python 3.11, 3.12 or 3.14, run these commands from the repository root. The first check only needs NumPy. It verifies graph permutations, the frozen parser checksum, concept-level arithmetic, the bradycardia breakdown and all 16 archived Table 2 entries.
 
 ```bash
 python3 -m venv .venv-cpu
 source .venv-cpu/bin/activate
-python -m pip install -r requirements-cpu.txt
-python -m ipykernel install --user --name ecg-kg-cpu --display-name "ECG KG CPU"
-cp config.example.json config.json
-cp experiment02/config.example.json experiment02/config.json
+python -m pip install 'numpy>=1.26,<3'
+python paper/verify.py
 ```
 
-Replace every `/path/to/...` placeholder in configuration and the selected notebooks. Set Experiment 02 `project_root` to the absolute clone root. The root config and `experiment02/config.json` serve different stages. Use an entirely new output directory for this release: sanitized paths and notebook updates change source hashes, so this public copy is not a drop-in resume environment for signed historical runs.
-
-CPU dependencies do not install GPU models. PULSE uses its original LLaVA repository and a separate working environment; newer VLMs require their own compatible Transformers stack. See [environment notes](docs/DATA_AND_ENVIRONMENTS.md). Never publish the Hugging Face token file. Set `TOKEN_FILE` to a private file outside the clone, or use pre-downloaded checkpoints.
-
-## Start here
-
-1. Prepare the foundation artifacts, or supply your authorized existing artifacts with matching provenance.
-2. Run BR00, BR01 preparation, the appropriate BR01A equivalence check, BR01B extraction, and bank finalization.
-3. For internal validation: BR02 → BR03 → BR03A → BR04B per generator → BR05A Section A per generator.
-4. For external validation: root 12/12B/13 first; BR02 preparation → BR02A → BR02 retrieval → BR03 → BR03A → BR04B context preparation → BR04C image archive → BR04B per generator → BR05S.
-
-Detailed cell-level order, recovery variants and clinical review dependencies are in [RUN_ORDER.md](docs/RUN_ORDER.md). The study used 750 internal validation queries and a seeded sample of 1,000 external ECGs; this is not a claim of a new held-out internal test evaluation.
-
-## Evaluation and interpretation
-
-Internal evaluation reports masked finding F1, omission, reference-discordant positives and ROUGE-L where independent narratives exist. External SNOMED CT diagnoses provide positive-only targets: diagnosis recall and omission are interpretable, while F1 can reduce to `2R/(1+R)` and is not an independent endpoint. No external ROUGE-L is computed without real reference narratives. MRR/nDCG require independent relevance judgments.
-
-Report coverage, failures and matched-query denominators alongside quality. Historical rendering differences limit cross-model conclusions; within-generator arm comparisons retain matched inputs. Human review is exploratory single-reviewer calibration with a separate same-reviewer adjudication pass, not independent adjudication or an inter-rater study. Code audits do not establish cross-dataset near-duplicate exclusion or absence of foundation-model pretraining overlap.
-
-## Tests
+To run the complete CPU checks, including the original notebook and synthetic fixture tests, use the same environment.
 
 ```bash
+python -m pip install -r requirements-cpu.txt
 python tools/check_release.py
 python tools/run_cpu_tests.py
+python -m unittest discover -s paper -p 'test_*.py' -v
 ```
 
-Tests use artificial fixtures and mocked model inference. They do not run clinical data or validate checkpoint behavior. Missing clinical-helper tests are reported explicitly, not represented as passing. Optional FAISS acceleration and GPU/legacy training environments require separate validation.
+**Reproduction limits.** The original parser and individual reports for Sel. and Pool + Q were not retained. Table 2 can be reconstructed from its paired summaries, but independent rescoring requires recovered or newly generated reports. The seven-target replacement parser is a sensitivity analysis. The [parser audit](paper/audit_results.md) records a discrepancy in the annotation provenance. See [what can be reproduced](docs/REPRODUCIBILITY.md).
 
-## Data and licensing
+## Experimental arms
 
-Obtain Symile, MIMIC-CXR/MIMIC ECG and the PhysioNet `ecg-arrhythmia/1.0.0` release through their original distribution channels, satisfying credentialing and data-use terms. “Shaoxing” is the study shorthand for the external release; it should not imply all records came from one hospital. No license to those datasets or third-party checkpoints is granted here.
+An ECG retrieves up to three reference admissions using HuBERT-ECG. Their CXRs retrieve candidate studies by RAD-DINO similarity. Reverse search asks whether a candidate leads back to ECGs similar to the query. Reciprocal rank fusion combines these searches. The graph adds a third rank for supported candidates. All retrieval arms share anchor findings and available laboratory percentiles.
 
-Original project code is provided under the [MIT License](LICENSE). Third-party datasets, model weights, dependencies and upstream PULSE/LLaVA code retain their own licenses. This repository contains research software, not a validated clinical device.
+| Arm | Code key | Evidence beyond the query ECG image |
+| --- | --- | --- |
+| Sensor only | `sensor_only` | None |
+| Fwd. | `forward_pool` | Forward-selected references |
+| Pool | `bidirectional_pool` | References selected by forward and reverse ranks |
+| Graph | `bidirectional_graph` | Graph-selected references with linked ECG and CXR findings and counts |
+| Shuf. | `bidirectional_shuffled_graph` | Same procedure after permuting labels within modality and polarity |
+| Sel. | `graph_selection_only` | Graph-selected references with the association line removed |
+| Pool + Q | `pool_query_candidates` | Pool references and an unlinked list of query concepts visible in Graph after token limits |
 
-## Citation
+The first five arms belong to the original workflow. The last two are matched controls. Ranking by finding count is a retrieval-only diagnostic. It has no generated-report arm. Graph and Pool + Q differ in wording, references and links.
 
-The manuscript citation will be added when publication metadata are available. For now cite this repository and the exact commit used. See [CITATION.cff](CITATION.cff) and [data/model references](docs/REFERENCES.md).
+The graph has 56 nodes and 836 observed edges. Of 156 possible links between 12 present ECG and 13 present CXR concepts, 101 have support from at least two distinct patients. Seed 43 retained 67 of these links and changed the selected pair for 564 of 1,000 external queries. It was the only shuffle used for generation and perturbed ranks less than the 20-seed average. See [permutation results](paper/permutations.csv).
+
+## Reproduce the study
+
+- **Explore the paper without patient data.** Start with the [analysis guide](paper/README.md), [graph edges](paper/s3_graph_edges_2026-11-04.csv), [prompt comparison](paper/prompt_comparison.txt) and [recorded generator settings](paper/generation_settings.json).
+- **Build a new five-arm run.** Follow the [notebook guide](docs/RUN_ORDER.md). Keep the root helpers and [Experiment 02](experiment02/) together. Root notebooks prepare the banks and external cohort. BR notebooks handle retrieval, leakage checks, prompt construction, generation and evaluation.
+- **Analyze an authorized study archive.** The [archive workflow](paper/README.md#authorized-archive-workflow) covers matched scoring, reconstruction of the two controls and the optional CUDA replay. Store all private inputs and journals outside this repository.
+
+The retrieval study includes 750 internal validation ECGs and 1,000 external ECGs from the PhysioNet arrhythmia release. Of the external records, 789 had at least one of seven mapped targets. The four frozen generators were PULSE-7B, ECG-Instruct, Llama-3.2-11B-Vision-Instruct and Qwen3.8-27B. PULSE-7B also extracted the query findings in a separate pass. A retrieved observation belongs to another patient. Diagnosis recall alone cannot establish clinical accuracy.
+
+## Data, attribution and licensing
+
+For software citation, use [CITATION.cff](CITATION.cff) and record the exact commit. Publication details for the current manuscript are pending.
+
+Obtain Symile-MIMIC, MIMIC-CXR and the external ECGs through their [original sources](docs/REFERENCES.md) under the applicable access terms. This repository contains code, aggregate statistics and a schematic. It excludes patient-level data, generated reports, completed annotations, credentials and checkpoint weights.
+
+The [MIT license](LICENSE) covers the original project code. Data, model weights, third-party software and figures retain their respective rights. This is research software. It has not been validated for clinical use.

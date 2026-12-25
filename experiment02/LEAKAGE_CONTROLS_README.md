@@ -53,7 +53,7 @@ With the default run, audit outputs are:
 /path/to/repository/outputs/real_run_001/experiment02_v1/audits/leakage_controls/<cohort>/queries/<query_id>.json
 ```
 
-Per-query JSON includes patient/admission/study IDs, selected references, reverse paths and evidence hashes. Keep these private; they are not blinded-review files. CSV records pass/fail and errors. A global provenance failure writes a non-passing summary and raises. A query failure is logged without deleting or excluding that query; the full audit cannot pass until it is resolved.
+Per-query JSON includes patient/admission/study IDs, selected references, reverse paths and evidence hashes. Keep these private. CSV records pass/fail and errors. A global provenance failure writes a non-passing summary and raises. A query failure is logged without deleting or excluding that query; the full audit cannot pass until it is resolved.
 
 Reports remain at:
 

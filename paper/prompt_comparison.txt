@@ -1,0 +1,25 @@
+Control prompt comparison
+
+The historical prompts use the following shared prefix verbatim.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+
+Graph
+Graph associations: query ECG candidate {ecg_concept} co-occurred with reference CXR {cxr_concept} in {patient_count} training patients / {admission_count} admissions; reference={reference_id}
+
+Multiple entries use a semicolon and space after a single prefix. If there is no supported pair, the exact line is
+Graph associations: No supported query-to-reference associations.
+
+Selection only
+Remove the entire Graph associations line and leave all selected references unchanged.
+
+Pool + Q
+Retain Pool references. Insert the following line ahead of the final report cue.
+Candidate findings proposed for the query ECG by an ECG model (unverified): {sorted_unique_query_concepts}
+
+The concepts are taken from the matched Graph line after truncation, sorted and joined with a semicolon and space. If none are present, the exact line is
+Candidate findings proposed for the query ECG by an ECG model (unverified): none exposed in the matched graph prompt.
+
+Both transformations preserve the 640-token context limit and 120-token relation allowance. The executable transformations are in control_prompts.py. The original five-arm templates are in S4.
+
+A link-only comparison has not been run. A future study could use two prompts with the same selected references, order, concept inventory, counts, caution language and token budget. One would explicitly pair query and CXR findings. The other would show both lists without those pairings. The existing Graph and Pool + Q prompts differ on several of these dimensions.

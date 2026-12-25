@@ -1,0 +1,57 @@
+node_id,modality,concept,polarity,token
+0,cxr,Atelectasis,absent,cxr:Atelectasis:absent
+1,cxr,Atelectasis,present,cxr:Atelectasis:present
+2,cxr,Atelectasis,uncertain,cxr:Atelectasis:uncertain
+3,cxr,Cardiomegaly,absent,cxr:Cardiomegaly:absent
+4,cxr,Cardiomegaly,present,cxr:Cardiomegaly:present
+5,cxr,Consolidation,absent,cxr:Consolidation:absent
+6,cxr,Consolidation,present,cxr:Consolidation:present
+7,cxr,Consolidation,uncertain,cxr:Consolidation:uncertain
+8,cxr,Edema,absent,cxr:Edema:absent
+9,cxr,Edema,present,cxr:Edema:present
+10,cxr,Edema,uncertain,cxr:Edema:uncertain
+11,cxr,Enlarged Cardiomediastinum,present,cxr:Enlarged Cardiomediastinum:present
+12,cxr,Fracture,absent,cxr:Fracture:absent
+13,cxr,Fracture,present,cxr:Fracture:present
+14,cxr,Fracture,uncertain,cxr:Fracture:uncertain
+15,cxr,Lung Lesion,present,cxr:Lung Lesion:present
+16,cxr,Lung Opacity,absent,cxr:Lung Opacity:absent
+17,cxr,Lung Opacity,present,cxr:Lung Opacity:present
+18,cxr,Lung Opacity,uncertain,cxr:Lung Opacity:uncertain
+19,cxr,No Finding,present,cxr:No Finding:present
+20,cxr,Pleural Effusion,absent,cxr:Pleural Effusion:absent
+21,cxr,Pleural Effusion,present,cxr:Pleural Effusion:present
+22,cxr,Pleural Effusion,uncertain,cxr:Pleural Effusion:uncertain
+23,cxr,Pneumonia,absent,cxr:Pneumonia:absent
+24,cxr,Pneumonia,present,cxr:Pneumonia:present
+25,cxr,Pneumonia,uncertain,cxr:Pneumonia:uncertain
+26,cxr,Pneumothorax,absent,cxr:Pneumothorax:absent
+27,cxr,Pneumothorax,present,cxr:Pneumothorax:present
+28,cxr,Pneumothorax,uncertain,cxr:Pneumothorax:uncertain
+29,cxr,Support Devices,present,cxr:Support Devices:present
+30,cxr,Support Devices,uncertain,cxr:Support Devices:uncertain
+31,ecg,atrial_fibrillation,present,ecg:atrial_fibrillation:present
+32,ecg,atrial_fibrillation,uncertain,ecg:atrial_fibrillation:uncertain
+33,ecg,atrial_flutter,present,ecg:atrial_flutter:present
+34,ecg,atrial_flutter,uncertain,ecg:atrial_flutter:uncertain
+35,ecg,bradycardia,present,ecg:bradycardia:present
+36,ecg,conduction_abnormality,absent,ecg:conduction_abnormality:absent
+37,ecg,conduction_abnormality,present,ecg:conduction_abnormality:present
+38,ecg,conduction_abnormality,uncertain,ecg:conduction_abnormality:uncertain
+39,ecg,infarction,absent,ecg:infarction:absent
+40,ecg,infarction,present,ecg:infarction:present
+41,ecg,infarction,uncertain,ecg:infarction:uncertain
+42,ecg,ischemia,absent,ecg:ischemia:absent
+43,ecg,ischemia,present,ecg:ischemia:present
+44,ecg,ischemia,uncertain,ecg:ischemia:uncertain
+45,ecg,low_voltage,present,ecg:low_voltage:present
+46,ecg,low_voltage,uncertain,ecg:low_voltage:uncertain
+47,ecg,normal_ecg,present,ecg:normal_ecg:present
+48,ecg,paced_rhythm,present,ecg:paced_rhythm:present
+49,ecg,paced_rhythm,uncertain,ecg:paced_rhythm:uncertain
+50,ecg,qt_abnormality,present,ecg:qt_abnormality:present
+51,ecg,qt_abnormality,uncertain,ecg:qt_abnormality:uncertain
+52,ecg,tachycardia,present,ecg:tachycardia:present
+53,ecg,tachycardia,uncertain,ecg:tachycardia:uncertain
+54,ecg,ventricular_hypertrophy,present,ecg:ventricular_hypertrophy:present
+55,ecg,ventricular_hypertrophy,uncertain,ecg:ventricular_hypertrophy:uncertain

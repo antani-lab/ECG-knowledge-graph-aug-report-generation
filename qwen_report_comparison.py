@@ -79,25 +79,3 @@ def compare_models(root,config,base_study,extra_texts=None,cxr_report_root=None,
         note='Same queries and reference IDs; tokenizer and image-processing differences remain. Shared candidate evidence comes from PULSE/MedGemma. Retrieval MRR is shared, not a generator metric.')
     atomic_json(base/'generator_comparison.json',output);csv_export(base/'generator_comparison.csv',summary)
     return output
-
-
-def combined_review(base_study,enable_thinking=True):
-    from report_generation import read_latest
-    base=Path(base_study);cases=read(base/'generation_cases.json');rows=[]
-    for family,folder in [('specialist',base),('qwen35_4b',base/qwen_run_name(enable_thinking))]:
-        latest={}
-        for m in ('ecg','cxr'):latest.update(read_latest(folder/f'{m}_reports.jsonl'))
-        for c in cases:
-            r=latest.get((c['query_id'],c['arm']))
-            if r and r['status']=='ok':rows.append((family,folder,c,r))
-    np.random.default_rng(43).shuffle(rows)
-    image_dir=base/'combined_review_images';image_dir.mkdir(exist_ok=True)
-    public=[];key=[]
-    for i,(family,folder,c,r) in enumerate(rows):
-        rid=f'combined_{i:05d}'
-        shutil.copyfile(folder/'images'/f"{c['query_id']}.png",image_dir/f'{rid}.png')
-        public.append(dict(review_id=rid,modality=c['modality'],image='combined_review_images/'+rid+'.png',
-            generated_report=r['text'],clinically_significant_errors=None,omissions=None,reviewer_id=None))
-        key.append(dict(review_id=rid,model_family=family,query_id=c['query_id'],arm=c['arm'],patient_id=c['patient_id']))
-    atomic_json(base/'combined_review_blinded.json',public);atomic_json(base/'combined_review_key_PRIVATE.json',key)
-    return dict(review_items=len(public),instruction='Share only combined_review_blinded.json and combined_review_images; keep PRIVATE key separate.')

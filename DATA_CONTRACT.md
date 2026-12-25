@@ -47,7 +47,7 @@ Native admission linkage, acquisition timestamps, study-selection rules, missing
 
 `1` means present, `0` explicitly absent, and `null` or missing means unknown. Do not convert every unmentioned finding to 0. Each record needs a target row; empty findings remain unevaluable rather than silently excluded. Do not use PULSE/MedGemma candidate outputs as their own targets. Report-based extraction is a noisy reference standard that needs human audit. Pairing itself is not a finding label.
 
-Report generation outputs should preserve `query_id`, `arm`, `generated_report`, model revision, prompt/processor revision and actual reference IDs. Annotate generated and reference reports independently and blinded to arm; use `score_report_findings` for the explicitly known finding subset. It does not replace full-report clinical review.
+Report generation outputs should preserve `query_id`, `arm`, `generated_report`, model revision, prompt/processor revision and actual reference IDs. Annotate generated and reference reports independently and blinded to arm; use `score_report_findings` for the explicitly known finding subset. This score covers only the known findings.
 
 ## Notebook 01 assembly interface
 

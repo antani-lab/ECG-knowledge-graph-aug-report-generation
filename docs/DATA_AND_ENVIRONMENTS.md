@@ -1,5 +1,7 @@
 # Data and environments
 
+For public verification of the [paper tables](../paper/RESULTS.md), install NumPy only. The [analysis workflow](../paper/README.md) describes the private archive, the separate scoring environments and the optional control driver. [Recorded checkpoint revisions and library versions](../paper/generation_settings.json) apply to the four external runs.
+
 ## Inputs that must be obtained separately
 
 - Official Symile-MIMIC release: split CSVs, `data_npy` arrays, `labs_means.json`, and patient/admission identifiers.
@@ -16,7 +18,7 @@
 
 ## Environment separation
 
-- CPU review/retrieval/evaluation: Python 3.10+ recommended, root `requirements-cpu.txt`.
+- CPU retrieval/evaluation: Python 3.10+ recommended, root `requirements-cpu.txt`.
 - PULSE: the study used a working Python 3.9 environment with torch 2.1.2 and transformers 4.37.2; use the original upstream repository and installation instructions. This release does not provide a complete historical lockfile.
 - RAD-DINO/ECG-HuBERT: use the original CUDA environment and preprocessing, then pass numerical equivalence checks.
 - MedGemma and modern Llama/Qwen: separate compatible CUDA/Transformers environments. Explicit model paths/revisions, precision, processor and generation settings must be recorded. A single unpinned install is not certified for every model.

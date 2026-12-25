@@ -1,0 +1,32 @@
+Annotation rules from the archived conventions of 6 November 2026.
+
+The study author confirmed on 25 December 2026 that the annotator for the 200-report parser audit was a human expert (a clinician). The archived conventions attribute the annotations to an AI assistant. The discrepancy remains unresolved in the source records.
+
+Definitions applied (what the text asserts, not whether the ECG diagnosis is correct)
+- positive: concept stated as present, including "consistent with", "indicates", "shows", "appears to be".
+  A positive mention counts even if contradicted elsewhere (frozen parser definition).
+- uncertain: concept mentioned only with hedging ("possible", "probable", "suggests/suggestive of", "may",
+  "could", "cannot be distinguished from"), or listed in a differential diagnosis.
+- contradictory: concept asserted positive and also negated in the same report (one case: [review ID omitted],
+  sinus tachycardia also called "normal sinus rhythm").
+- Negated concepts ("no evidence of ...") are not recorded unless they create a contradiction.
+
+Concept-specific rules
+- normal_ecg: an unqualified overall statement: "normal ECG", "ECG is normal", "within normal limits",
+  "no significant abnormalities" (global), or "normal sinus rhythm with no significant abnormalities".
+  Not counted: "normal sinus rhythm" alone; "no significant abnormalities in P wave, QRS, ..." (component list
+  only); "otherwise normal" or "normal apart from ..." when another abnormality is stated; impressions such as
+  "normal sinus rhythm, no acute ischemic changes".
+- tachycardia / bradycardia: explicit term, or rapid / slow ventricular response described as fast / slow
+  heart rate. A stated rate alone (for example ~100 bpm) without the term is not counted.
+- conduction_abnormality: AV block (any degree), prolonged PR, bundle branch or fascicular block,
+  intraventricular conduction delay, AV dissociation. Axis deviation alone is not counted; axis deviation
+  "suggesting" a conduction abnormality is uncertain.
+- ischemia: the words ischemia / ischemic / injury. ST depression or elevation described without that
+  attribution is noted but not counted. "Strain" is not mapped to ventricular_hypertrophy.
+- infarction: infarct / myocardial infarction / STEMI. Poor R-wave progression attributed only to
+  "anterior pathology" is not counted.
+- low_voltage: low voltage stated for the ECG or a lead group (limb, precordial, all leads). Low amplitude in a
+  single lead is not counted. Low voltage that is hedged or "cannot be confirmed" because of amplitude
+  normalization is uncertain.
+- Rhythms outside the vocabulary (junctional rhythm, PACs, PVCs, sinus arrhythmia, AVNRT) are noted only.

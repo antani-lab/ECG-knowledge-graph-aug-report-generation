@@ -35,7 +35,7 @@ Start with `cohort="internal_val"` for debugging. After freezing the implementat
 | 9 | BR03 | CPU/graph: build five-arm packets and retrieval diagnostic outputs |
 | 10 | BR03A | CPU/graph: audit every retrieval path and prompt packet for leakage |
 | 11 | BR04A, once per generator | Generator-specific virtual environment: guarded pilot and resumable report generation |
-| 12 | BR05 | CPU/graph: evaluate independent targets and prepare blinded clinical review |
+| 12 | BR05 | CPU/graph: evaluate independent targets |
 
 BR01A and BR01B use different GPU environments. Do not keep both models loaded on the same allocation unless capacity permits. Their outputs are checked again when BR01 finalizes banks. You do not need to rebuild the shared banks when routing to the next cohort.
 
@@ -93,7 +93,7 @@ Every attempt is appended and fsynced. Successful records are skipped, valid sav
 
 STOP locations are visible in code: extraction uses `extraction/STOP`, query candidates use `queries/<cohort>/STOP_candidates`, retrieval uses `retrieval/<cohort>/STOP`, generation/evaluation use their own directory's `STOP`. Remove only the intended STOP file when ready to resume.
 
-## Evaluation and clinical review
+## Evaluation
 
 BR05 reports all-arm matched quality scores, pairwise-complete comparisons and completion rates for every attempted query. Primary report F1 requires positive evaluable reference labels and weights patients equally. Micro-F1 gets a separate patient-cluster bootstrap. Completion-sensitive F1 assigns failed/unattempted reports zero only where positive reference labels permit F1.
 
@@ -105,7 +105,7 @@ Before interpreting low/high scores, manually audit the finding extractor across
 
 For Shaoxing, fill `MAPPING_REVIEW_NOTE` only after reviewing concept mapping and annotation completeness. A draft/blank note stops scoring. This documents a human prerequisite; the code cannot certify the clinical mapping.
 
-The review cell creates a new `PUBLIC` folder containing anonymous images, reports and empty rating forms, plus a separate `PRIVATE` linkage folder. Default: ten jointly complete queries × four models × five arms = 200 review items. Share only PUBLIC, give reviewers independent copies and prespecify adjudication. Existing forms cannot be overwritten. No clinical ratings are generated automatically.
+
 
 ## Outputs
 
@@ -115,9 +115,9 @@ Default Biowulf root:
 /path/to/repository/outputs/real_run_001/experiment02_v1/
 ```
 
-Major outputs: `protocol.json`, `stages/`, `audits/leakage.json`, `audits/rad_equivalence.json`, `banks/`, `queries/<cohort>/`, `retrieval/<cohort>/`, `packets/<cohort>/`, `generations/<cohort>/<model>/<mode_budget>/reports.jsonl`, `evaluation/<cohort>/<version>/`, and `review/<cohort>/<version>/`.
+Major outputs: `protocol.json`, `stages/`, `audits/leakage.json`, `audits/rad_equivalence.json`, `banks/`, `queries/<cohort>/`, `retrieval/<cohort>/`, `packets/<cohort>/`, `generations/<cohort>/<model>/<mode_budget>/reports.jsonl` and `evaluation/<cohort>/<version>/`.
 
-Evaluation writes `coverage.json`, `per_report.csv`, `summary.csv`, `paired_comparisons.csv`, `results.json` and resumable checkpoints. A new report file, parser, target mapping or evaluation setup needs a new evaluation version. Query targets and reviewer linkage stay outside generator prompts.
+Evaluation writes `coverage.json`, `per_report.csv`, `summary.csv`, `paired_comparisons.csv`, `results.json` and resumable checkpoints. A new report file, parser, target mapping or evaluation setup needs a new evaluation version. Query targets stay outside generator prompts.
 
 ## Validation and practical limits
 
@@ -127,7 +127,7 @@ Run CPU tests from this directory with:
 python -m unittest discover -s . -p 'test_*.py' -v
 ```
 
-Fixtures exercise the actual new retrieval, packet, generation-journal, evaluation and review code with mocked GPU inference. Tests cover patient exclusions, ties, separate embedding spaces, FAISS/exact agreement, broken journal recovery, five arms, missing graph support, partial-analysis denominators, duplicate images and malformed identities. They do not validate real checkpoint compatibility or clinical effectiveness.
+Fixtures exercise the actual new retrieval, packet, generation-journal and evaluation code with mocked GPU inference. Tests cover patient exclusions, ties, separate embedding spaces, FAISS/exact agreement, broken journal recovery, five arms, missing graph support, partial-analysis denominators, duplicate images and malformed identities. They do not validate real checkpoint compatibility or clinical effectiveness.
 
 Real RAD-DINO equivalence and real model pilots must run on Biowulf. Do not bypass missing inputs/equivalence checks. Most initial cost may be the eligible MIMIC-CXR MedGemma extraction. It is shared across subsequent cohorts and report generators. Start with validation debugging; the already examined internal test set remains exploratory. Freeze settings before inspecting external performance.
 
@@ -146,19 +146,3 @@ If every image was attempted but token-limit/repetition errors remain, use **BR0
 ## PULSE input-context failures
 
 If BR04A loads PULSE but its graph arms report `PULSE context budget exceeded`, use **BR04B_pulse_context_fit_and_generation.ipynb**. It derives a separate run with common caps fitted to the actual image/conversation/output budget. Use that child config for all compared generators and BR05. See [CONTEXT_FIT_README.md](CONTEXT_FIT_README.md). Do not edit the frozen parent config or mix changed prompts into the original pilot journal.
-
-## Single-clinician assessment and adjudication
-
-If BR05 reports different source ECG hashes despite matching waveform hashes, first use **BR05A_rendering_provenance_and_within_generator_evaluation.ipynb**. See [RENDERING_PROVENANCE_README.md](RENDERING_PROVENANCE_README.md). It supports native within-generator analysis immediately, and combined evaluation only after exact historical PNG reconstruction and decoded-pixel equality. It never edits report provenance or weakens the original gate. Mixed-model clinical review likewise requires verified historical reviewer images; do not bypass its image checks.
-
-After BR05, use the new clinical workflow instead of its older review-preparation cell:
-
-**BR07_prepare_single_reviewer_clinical_study.ipynb → BR08_single_reviewer_assessment_and_adjudication.ipynb → BR09_analyze_single_reviewer_clinical_results.ipynb**.
-
-For independent interpretations completed offline in `PUBLIC/reference_cases_completed.json`, run **BR07A_import_completed_reference_reviews.ipynb** between BR07 and BR08 instead of entering every case manually. Its default path is the existing Biowulf calibration package. It performs the full batch validation and import inside notebook cells, with no script command or additional helper upload. Keep the protected `reference_cases.json` unchanged. After it reports all ten references saved and no reports released, continue to BR08.
-
-Read [clinical_evaluation_plan.md](clinical_evaluation_plan.md). Set the exact BR04B child config in all three notebooks. Start with a ten-ECG validation calibration package; a main clinical sample needs its own version and sample-size rationale. The current default review subset is ECG-Instruct and Qwen, using their shared modern historical images, graph versus bidirectional-pool control; all four models/five arms remain in automated evaluation. The updated BR07 uses `clinical_review/archived_inputs.py` to copy verified historical images without rerendering. See [the archived input instructions](clinical_review/ARCHIVED_INPUTS_README.md). A PULSE review needs its own historical rendering group/package.
-
-One ECG-qualified clinician records independent query interpretations before reports are released, then assesses randomized anonymous reports. Disagreement, errors, omissions, uncertainty or uninterpretable images trigger a separate adjudication pass by the **same clinician**. Initial ratings remain immutable; the clinician may retain a discrepancy, revise with reasons, or mark it unresolved. No automatic clinical ratings or inter-rater reliability claims are produced. Per-item atomic saves permit restoration after a kernel restart. Keep PRIVATE linkage and analysis outputs hidden until assessments are complete.
-
-Outputs are under `<selected_child_run>/clinical_review/<cohort>/<review_version>/`; BR09 writes initial/adjudicated CSV tables, paired patient-bootstrap intervals, coverage and a text findings file in `analysis_v1`. The helper lives in `clinical_review/`, leaving BR00's signed root Python inventory and completed GPU runs unchanged. CPU checks: `python -m unittest test_clinical_review_extension -v` (NumPy, Pillow and nbformat for notebook validation).
