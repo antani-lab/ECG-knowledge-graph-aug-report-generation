@@ -1,6 +1,6 @@
 Uploaded local audit: 16,351 unique records, 16,310 ok, 41 invalid. All 41 invalid
 records have 5000x12 shape, 500 Hz, NaNs (2-422), no infinities and are not all zero.
-These counts describe the files supplied; completeness is rechecked on Biowulf.
+These counts describe the files supplied; completeness is rechecked on the compute cluster.
 
 Upload 12B_freeze_waveform_valid_shaoxing.ipynb and shaoxing_quality_cohort.py
 into graph_reasoning alongside shaoxing_waveform_audit.py. Run 12B in the

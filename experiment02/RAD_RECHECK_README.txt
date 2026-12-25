@@ -1,6 +1,6 @@
 RAD-DINO borderline equivalence recheck
 
-Biowulf audit: 9/10 probes passed. Symile admission 26559734 had
+Cluster audit: 9/10 probes passed. One Symile admission had
 relative L2=0.0049690749 (passes <=0.005) and cosine=0.9999878407
 (just below >=0.99999). All MIMIC probes passed. This suggests a small
 numerical discrepancy; its cause is not established by the audit alone.
@@ -21,4 +21,4 @@ do not lower thresholds or set passed=True manually.
 
 Local tests verify notebook validity and original unique-admission batch mapping
 with unsorted/duplicate admissions using mocked inference. GPU success remains
-to be verified on Biowulf.
+to be verified on the compute cluster.

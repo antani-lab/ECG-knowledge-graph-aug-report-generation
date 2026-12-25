@@ -3,7 +3,5 @@ message: "Please cite this software and the exact commit used. Manuscript public
 title: "Prompt Content and Reference Selection in Knowledge Graph–Augmented ECG Reporting"
 type: software
 authors:
-  - family-names: Liang
-    given-names: Stanley
-repository-code: "https://github.com/StanleyLiangYork/ECG-knowledge-graph-aug-report-generation"
+  - name: "Anonymous contributors"
 license: MIT

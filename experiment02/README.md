@@ -16,7 +16,7 @@ Copy this entire folder to:
 
 The existing parent Python helpers and frozen artifacts must remain available. Start Jupyter in `experiment02`. Run BR00 to create **this folder's** `config.json` from the example, edit the paths shown there, and then run its preflight cell. Parent `config.json` is not edited.
 
-Defaults point to your existing Biowulf artifacts. Confirm the MIMIC-CXR training partition and the parent frozen output directory. The lab mapping is included as `lab_code_table.json`, copied from Experiment 4 with its original source provenance. A missing asset yields an explicit error and readiness audit; real data are never replaced with dummy files.
+Defaults point to your existing cluster artifacts. Confirm the MIMIC-CXR training partition and the parent frozen output directory. The lab mapping is included as `lab_code_table.json`, copied from Experiment 4 with its original source provenance. A missing asset yields an explicit error and readiness audit; real data are never replaced with dummy files.
 
 Start with `cohort="internal_val"` for debugging. After freezing the implementation and settings, use `internal_test` and then `shaoxing`. Cohort is a routing selector: it can change within the same experiment run, because each query/retrieval/generation stage has a cohort-specific signed directory. All other configuration is frozen; a changed k, prompt budget, bank or setting needs a new `run_dir`.
 
@@ -109,7 +109,7 @@ For Shaoxing, fill `MAPPING_REVIEW_NOTE` only after reviewing concept mapping an
 
 ## Outputs
 
-Default Biowulf root:
+Default cluster root:
 
 ```text
 /path/to/repository/outputs/real_run_001/experiment02_v1/
@@ -129,7 +129,7 @@ python -m unittest discover -s . -p 'test_*.py' -v
 
 Fixtures exercise the actual new retrieval, packet, generation-journal and evaluation code with mocked GPU inference. Tests cover patient exclusions, ties, separate embedding spaces, FAISS/exact agreement, broken journal recovery, five arms, missing graph support, partial-analysis denominators, duplicate images and malformed identities. They do not validate real checkpoint compatibility or clinical effectiveness.
 
-Real RAD-DINO equivalence and real model pilots must run on Biowulf. Do not bypass missing inputs/equivalence checks. Most initial cost may be the eligible MIMIC-CXR MedGemma extraction. It is shared across subsequent cohorts and report generators. Start with validation debugging; the already examined internal test set remains exploratory. Freeze settings before inspecting external performance.
+Real RAD-DINO equivalence and real model pilots must run on the compute cluster. Do not bypass missing inputs/equivalence checks. Most initial cost may be the eligible MIMIC-CXR MedGemma extraction. It is shared across subsequent cohorts and report generators. Start with validation debugging; the already examined internal test set remains exploratory. Freeze settings before inspecting external performance.
 
 ## Optional final-reference k sensitivity
 

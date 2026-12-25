@@ -77,4 +77,4 @@ These checks establish consistency with the recorded protocol, not complete abse
 
 Select k, graph thresholds, prompts and model settings on validation data. Freeze them before test/external evaluation. Do not use query reports, machine diagnoses or evaluation errors to choose reference cases or rewrite their contexts. Independent stateless generator calls are retained by the existing loaders; the gate does not infer factual correctness from a passing provenance check.
 
-CPU tests use small constructed data and mocked inference. Real checkpoint compatibility and real-data audit passage must still be checked on Biowulf.
+CPU tests use small constructed data and mocked inference. Real checkpoint compatibility and real-data audit passage must still be checked on the compute cluster.

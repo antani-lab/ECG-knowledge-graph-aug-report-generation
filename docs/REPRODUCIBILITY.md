@@ -1,6 +1,6 @@
 # Release scope and reproducibility status
 
-This release packages the supplied local source tree. It is not a complete archival reproduction of every Biowulf runtime or a claim that every notebook has been executed on a clean machine.
+This release packages the supplied local source tree. It is not a complete archival reproduction of every cluster runtime or a claim that every notebook has been executed on a clean machine.
 
 ## Current manuscript
 
@@ -20,7 +20,7 @@ Original upstream feature-bank production code, protected data, checkpoints, imm
 - Set the public BR04B and BR05A external base-Llama routing to the 1,024-token analysis run. Internal base-Llama remains 384.
 - Added README, MIT license, environment/data notes, validation tools and source hashes.
 
-Historical hashes for the retained baseline files are in `source_manifest.json` at revision `a278aaf`. They describe the baseline only. Keep original signed run artifacts separate from this release.
+Historical hashes for the retained baseline files are in `source_manifest.json`. They describe the baseline only. Keep original signed run artifacts separate from this release.
 
 ## Validation scope
 

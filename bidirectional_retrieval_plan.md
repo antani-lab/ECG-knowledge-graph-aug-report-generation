@@ -3,7 +3,7 @@
 **Plan date:** October 15, 2026
 **Status:** Proposed extension; implementation and validation remain to be completed.
 **Local project:** `/path/to/repository`
-**Biowulf project:** `/path/to/repository`
+**project:** `/path/to/repository`
 
 ## 1. Objective and claims
 
@@ -23,7 +23,7 @@ Reuse these assets without modifying their signed files:
 
 | Asset | Current location or role |
 |---|---|
-| Frozen graph, rerankers, records and targets | `outputs/real_run_001/` under the Biowulf project |
+| Frozen graph, rerankers, records and targets | `outputs/real_run_001/` under the project |
 | Existing report experiment | `outputs/real_run_001/report_study_v1/` |
 | Original encoder configuration | `/path/to/data/symile/ecg_cxr_bridge_artifacts/config.json` |
 | Symile arrays | `/path/to/data/symile/physionet.org/files/symile-mimic/1.0.0/data_npy/` |
@@ -278,7 +278,7 @@ Before coding, confirm the MIMIC-CXR candidate extraction file and its row linka
 
 ## 12. Reliability and acceptance checks
 
-Implement per-query atomic checkpoints, writer locks, content-hashed protocols, successful-record skipping and explicit retries for failures. Use a configurable time budget below the remaining Biowulf allocation, plus STOP files and signal handling. Changed settings create new versions; no automatic budget escalation or silent exclusions.
+Implement per-query atomic checkpoints, writer locks, content-hashed protocols, successful-record skipping and explicit retries for failures. Use a configurable time budget below the remaining cluster allocation, plus STOP files and signal handling. Changed settings create new versions; no automatic budget escalation or silent exclusions.
 
 Required tests before a full run:
 
