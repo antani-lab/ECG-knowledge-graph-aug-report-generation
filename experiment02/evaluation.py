@@ -200,6 +200,6 @@ def evaluate(cfg,folders,targets_path,destination,reference_texts=None,allow_par
         csv_save(destination/'per_report.csv',scalar);csv_save(destination/'summary.csv',summary)
         csv_save(destination/'paired_comparisons.csv',[dict({k:v for k,v in r.items() if k!='ci95'},ci95_lower=(r.get('ci95') or [None,None])[0],ci95_upper=(r.get('ci95') or [None,None])[1]) for r in comparisons])
         result=dict(complete=True,matched_queries=len(shared),summary=summary,comparisons=comparisons,
-            limitations='Sparse labels and unvalidated regex extraction; unknowns masked; sign-flip p-values require symmetry; clinical review pending.',
+            limitations='Sparse labels and unvalidated regex extraction; unknowns masked; sign-flip p-values require symmetry.',
             reference_text_queries=len(set(reference_texts)&shared),coverage=coverage_report)
         atomic(destination/'results.json',result);atomic(destination/'status.json',dict(complete=True));return result

@@ -1,0 +1,27 @@
+modality,concept,observed_polarities,node_count,observed_in_training
+cxr,Atelectasis,absent; present; uncertain,3,True
+cxr,Cardiomegaly,absent; present,2,True
+cxr,Consolidation,absent; present; uncertain,3,True
+cxr,Edema,absent; present; uncertain,3,True
+cxr,Enlarged Cardiomediastinum,present,1,True
+cxr,Fracture,absent; present; uncertain,3,True
+cxr,Lung Lesion,present,1,True
+cxr,Lung Opacity,absent; present; uncertain,3,True
+cxr,No Finding,present,1,True
+cxr,Pleural Effusion,absent; present; uncertain,3,True
+cxr,Pneumonia,absent; present; uncertain,3,True
+cxr,Pneumothorax,absent; present; uncertain,3,True
+cxr,Support Devices,present; uncertain,2,True
+ecg,atrial_fibrillation,present; uncertain,2,True
+ecg,atrial_flutter,present; uncertain,2,True
+ecg,bradycardia,present,1,True
+ecg,conduction_abnormality,absent; present; uncertain,3,True
+ecg,infarction,absent; present; uncertain,3,True
+ecg,ischemia,absent; present; uncertain,3,True
+ecg,low_voltage,present; uncertain,2,True
+ecg,normal_ecg,present,1,True
+ecg,paced_rhythm,present; uncertain,2,True
+ecg,qt_abnormality,present; uncertain,2,True
+ecg,tachycardia,present; uncertain,2,True
+ecg,ventricular_hypertrophy,present; uncertain,2,True
+cxr,Pleural Other,,0,False

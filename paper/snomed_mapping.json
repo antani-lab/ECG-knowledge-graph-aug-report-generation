@@ -1,0 +1,21 @@
+{
+  "164889003": "atrial_fibrillation",
+  "164890007": "atrial_flutter",
+  "426177001": "bradycardia",
+  "427084000": "tachycardia",
+  "426761007": "tachycardia",
+  "713422000": "tachycardia",
+  "233896004": "tachycardia",
+  "233897008": "tachycardia",
+  "270492004": "conduction_abnormality",
+  "195042002": "conduction_abnormality",
+  "54016002": "conduction_abnormality",
+  "28189009": "conduction_abnormality",
+  "27885002": "conduction_abnormality",
+  "233917008": "conduction_abnormality",
+  "698252002": "conduction_abnormality",
+  "164909002": "conduction_abnormality",
+  "59118001": "conduction_abnormality",
+  "164865005": "infarction",
+  "111975006": "qt_abnormality"
+}

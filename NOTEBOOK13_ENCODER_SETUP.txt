@@ -14,7 +14,7 @@ ARTIFACT_ROOT defaults to:
 /path/to/data/symile/ecg_cxr_bridge_artifacts
 Its config.json supplies hubert_model_id and hf_cache. Typical cache path:
 /path/to/data/hf_cache/models--Edoardo-BS--hubert-ecg-base/snapshots/<commit>
-The commit must be discovered on Biowulf, not guessed. If multiple revisions
+The commit must be discovered on the compute cluster, not guessed. If multiple revisions
 exist, set SNAPSHOT_PATH to the original snapshot. Configs pointing to a different
 model fail rather than substituting another encoder. Local custom model code is
 loaded using trust_remote_code=True, matching the original encoder notebook.

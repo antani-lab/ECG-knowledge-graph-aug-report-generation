@@ -34,9 +34,3 @@ Historical reconstruction outputs:
 ```
 
 Original rendering libraries are required, but model weights/Transformers loading are not. The reconstruction helper currently supports internal Symile cohorts only. A separate adapter is needed for Shaoxing's waveform/image provenance. Each saved image/check is resumable; a STOP file and a two-hour run budget stop between cases. Keep only one writer per rendering-group directory. Budget extra disk space for retained reconstructed images.
-
-## Clinical review implications
-
-The existing clinical helper also checks exact image-file identities. Do not disable that check or give the clinician a newly rendered image while claiming it was the generator's original input. Retain reconstructed historical images for any subsequent review extension. If pixels differ across groups, clinical packages need generator-specific historical images and explicit source access; the current mixed-model BR07 package cannot silently combine them. Even if decoded pixels match, mixed-model review requires an explicit pixel-equivalence-aware image provider rather than deleting the hash check.
-
-CPU tests: `python -m unittest test_rendering_audit_extension -v`. Fixtures test metadata-only PNG differences, true pixel differences, historical-hash failure, resumption, changed journals and exact-equivalence evaluation without rewriting originals. They do not establish equivalence for the real Biowulf inputs; that requires the two-environment audit above.

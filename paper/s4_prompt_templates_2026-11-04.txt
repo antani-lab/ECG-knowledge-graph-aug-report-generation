@@ -1,0 +1,66 @@
+S4 PROMPT TEMPLATES
+
+Prompt roles and exact-text convention. The study defines no separate system message. Its shared clinical instructions are placed in the user message with the query ECG image, followed by arm-specific reference context and the final report cue. The fixed wording below is copied from packets.py (BASE_PROMPT and format_prompt). Braced uppercase slots are documentation placeholders for case-dependent text, not literal text sent to the model. A slot and its line break are omitted when no corresponding content is included. References, labs, relations and warnings are retained only when they fit the recorded source and total context budgets; these templates do not imply that every possible line was shown.
+
+Reference-line and association formats. The following are the exact format strings used by format_prompt; braces denote their variable fields. Repeated findings, labs and associations are joined with a semicolon and a space. Reference numbering follows the packet order (Symile anchors first, then selected MIMIC-CXR references).
+
+Reference {i} ({source_type}; source={record_id}): {modality}:{concept}={polarity}
+Reference {i} ({source_type}; source={record_id}): No extracted findings.
+Reference {i} labs (not clinical ranges): {name} [item {itemid}]: training-distribution percentile {percentile:.3f}
+Graph associations: query ECG candidate {ecg_concept} co-occurred with reference CXR {cxr_concept} in {patient_count} training patients / {admission_count} admissions; reference={reference_id}
+Graph associations: No supported query-to-reference associations.
+Reference uncertainty: {source}: conflicting {modality} {concept} assertions
+
+Reference source_type is symile_reference_admission or other_patient_mimic_cxr. The states are present, absent and uncertain. Laboratory percentiles use exactly three decimal places. If no context lines survive, the fallback is “Other-patient references: none.” The supported-association slot contains the semicolon-separated association clauses above, or exactly “No supported query-to-reference associations.” The uncertainty slot contains the complete Reference uncertainty line only when a retained source has a logged conflict. Selected references alone can contribute warnings. Omitted lines and final composition trimming are recorded in evidence_audit; the total cap applies to the composed reference context, not the shared instruction.
+
+sensor_only
+No references, associations or conflict warnings are supplied.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+Other-patient references: none.
+Final ECG report:
+
+
+forward_pool
+Forward CXR selection determines the reference slots. Graph association text is absent.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+{REFERENCE_FINDING_AND_OPTIONAL_LAB_LINES}
+{OPTIONAL_REFERENCE_UNCERTAINTY_LINE}
+Final ECG report:
+
+
+bidirectional_pool
+Forward/reverse rank fusion determines the reference slots. Text syntax is identical to forward_pool; selected evidence may differ.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+{REFERENCE_FINDING_AND_OPTIONAL_LAB_LINES}
+{OPTIONAL_REFERENCE_UNCERTAINTY_LINE}
+Final ECG report:
+
+
+bidirectional_graph
+Graph-supported ranking determines the final references, and original-graph associations populate the relation slot.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+{REFERENCE_FINDING_AND_OPTIONAL_LAB_LINES}
+Graph associations: {SUPPORTED_ASSOCIATION_LIST_OR_NO_SUPPORT_TEXT}
+{OPTIONAL_REFERENCE_UNCERTAINTY_LINE}
+Final ECG report:
+
+
+bidirectional_shuffled_graph
+The shuffled concept assignments determine graph-supported ranking and relation content. Syntax is identical to bidirectional_graph; no “shuffled” identifier is inserted into the user prompt.
+
+Describe the query 12-lead ECG image in a concise clinical-style English ECG report. State supported findings, pertinent negatives and uncertainty. The ECG is amplitude-normalized; do not infer absolute voltage or amplitude-based diagnoses. Do not invent measurements, patient history, differential diagnoses or management instructions. All optional ECG, CXR and laboratory references belong to OTHER PATIENTS. Their observations and graph associations are analogies, never findings established for the query patient. A graph edge is training-admission co-occurrence, not causality.
+{REFERENCE_FINDING_AND_OPTIONAL_LAB_LINES}
+Graph associations: {SUPPORTED_ASSOCIATION_LIST_OR_NO_SUPPORT_TEXT}
+{OPTIONAL_REFERENCE_UNCERTAINTY_LINE}
+Final ECG report:
+
+
+Generator chat wrappers. For ECG-Instruct and base Llama, ecg_external_generation.infer_llama builds a single user message containing an image item followed by the formatted prompt text, then calls processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True). For Qwen, qwen38_generation_v2.infer uses the same user-message organization and calls apply_chat_template with tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt" and the recorded enable_thinking value (false in the primary runs). No additional study-defined system message is added in either adapter. Model-specific control tokens and any defaults come from the pinned checkpoint processor, not from these study strings.
+
+PULSE wrapper. ecg_external_generation.infer temporarily substitutes the formatted report prompt for the ECG extraction prompt, then sensor_candidate_generation.infer copies conv_templates["llava_v1"], appends a user turn consisting of the image token, a newline and the formatted prompt, and appends an empty assistant turn before generation. The image token is <image>, or <im_start><image><im_end> when mm_use_im_start_end is enabled. The system string and conversation separators are inherited from the installed PULSE/LLaVA llava_v1 template. Their literal text is not hard-coded in this repository or stored in the available report-prompt journal; this supplement therefore specifies the exact wrapper selection rather than inventing an inherited system string. Complete byte-level serialization requires the matching PULSE/LLaVA revision and checkpoint chat templates.
+
+Prompt verification. The SHA-256 of packets.py is 4876a673e81504e88990d13f3fb9b2f148d0efe5f06b811067714744b4ae4cf3, matching its entry in the saved internal Qwen generation protocol. All 8,750 available internal/external Qwen journal entries matched BASE_PROMPT and the final report cue. The saved prompt is the pre-chat-template user text; prompt_sha256 identifies that text. Generator templates and image tokens are applied afterwards. Full arm templates and format strings are also supplied in s4_prompt_templates_2026-11-04.txt.

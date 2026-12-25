@@ -27,6 +27,4 @@ Do not fabricate report text when the inference server is unavailable. No API ke
 
 ## Evaluation handoff
 
-Use the private review key to attach generated reports and independently derived reference findings to randomized review IDs. Reviewers receive the completed review template without system/arm names; keep the private key separate. Empty templates are not completed evaluations.
-
-`core.score_report_findings(reference, predicted)` compares independently annotated generated findings against known reference states. It returns TP/FP/FN, F1 on the evaluated concept subset, and unassessed predicted concepts. Compute per-concept counts and macro F1 separately if using macro F1 as a prespecified endpoint; the helper's single-record F1 is not macro F1. Add patient-paired uncertainty and clinically significant errors/omissions. Missing or uncertain reference findings cannot certify hallucination or correctness.
+`core.score_report_findings(reference, predicted)` compares independently annotated generated findings against known reference states. It returns TP/FP/FN, F1 on the evaluated concept subset, and unassessed predicted concepts. Compute per-concept counts and macro F1 separately if using macro F1 as a prespecified endpoint; the helper's single-record F1 is not macro F1. Add patient-paired uncertainty. Missing or uncertain reference findings cannot certify hallucination or correctness.

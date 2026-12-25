@@ -169,24 +169,3 @@ def evaluate(root, config, study, extra_texts=None, cxr_report_root=None, allow_
     atomic_json(study/'report_metrics.json',output);atomic_json(study/'reference_text_audit.json',texts)
     csv_export(study/'report_summary.csv',summaries);csv_export(study/'report_label_metrics.csv',labelrows)
     return dict(coverage=coverage,summary=summaries,reference_text_coverage=output['reference_text_coverage'])
-
-
-def review_packets(root, config, study):
-    study=Path(study);out=resolve(root,config['output_dir']);cases=read(study/'generation_cases.json')
-    reports={}
-    for m in ('ecg','cxr'):reports.update(read_latest(study/f'{m}_reports.jsonl'))
-    targets={r['id']:r['findings'] for r in read(out/'targets.json')}
-    rows=[c for c in cases if reports.get((c['query_id'],c['arm']),{}).get('status')=='ok']
-    rng=np.random.default_rng(43);rng.shuffle(rows);key=[];public=[]
-    images=study/'review_images';images.mkdir(exist_ok=True)
-    import shutil
-    for i,c in enumerate(rows):
-        rid=f'review_{i:05d}';image=study/'images'/f"{c['query_id']}.png"
-        if not image.exists():raise FileNotFoundError('Missing rendered review image: '+str(image))
-        shutil.copyfile(image,images/f'{rid}.png')
-        key.append(dict(review_id=rid,query_id=c['query_id'],arm=c['arm'],patient_id=c['patient_id']))
-        public.append(dict(review_id=rid,modality=c['modality'],image='review_images/'+rid+'.png',
-            generated_report=reports[c['query_id'],c['arm']]['text'],reference_findings=targets[c['query_id']],
-            clinically_significant_errors=None,omissions=None,reviewer_id=None))
-    atomic_json(study/'report_review_key_PRIVATE.json',key);atomic_json(study/'report_review_blinded.json',public)
-    return dict(review_items=len(public),instruction='Give reviewers only report_review_blinded.json and review_images; retain the PRIVATE key.')

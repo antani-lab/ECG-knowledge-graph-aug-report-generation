@@ -20,7 +20,6 @@ from retrieval import Index,normalize,run_retrieval,infer_query,shuffled_graph
 from packets import prepare_packets,format_prompt
 from generation import generate,folder_for
 from evaluation import evaluate,holm,paired
-from review import prepare_review
 
 class GenerationConfig(SimpleNamespace):
     def to_dict(self):return vars(self).copy()
@@ -138,11 +137,6 @@ class ExperimentTests(unittest.TestCase):
             folder=folder_for(cfg,'llama_base',False,384)
             result=evaluate(cfg,{'llama_base':folder},Path(cfg['frozen_out'])/'targets.json',run/'eval',repeats=50,max_run_hours=1.)
             self.assertTrue(result['complete']);self.assertEqual(result['matched_queries'],2)
-            with patch('queries.image_provider',return_value=provider),patch('queries.load_queries',return_value=queries):
-                review=prepare_review(cfg,{'llama_base':folder},run/'review',n_queries=1)
-            self.assertEqual(review['review_items'],5)
-            for r in read(run/'review/PUBLIC/forms.json'):
-                self.assertNotIn('model',r);self.assertNotIn('arm',r);self.assertNotIn('query_id',r)
             # A failed sensor-only report should not shrink graph-vs-bidirectional pairwise analysis.
             log=latest(folder/'reports.jsonl');r=copy.deepcopy(log[queries[0]['id'],'sensor_only']);r.update(status='error',error='truncated');append(folder/'reports.jsonl',r)
             with self.assertRaises(ValueError):evaluate(cfg,{'llama_base':folder},Path(cfg['frozen_out'])/'targets.json',run/'eval_partial',repeats=50,max_run_hours=1.)

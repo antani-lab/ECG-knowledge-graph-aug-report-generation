@@ -14,11 +14,20 @@ for path in ROOT.rglob('*'):
     if not path.is_file() or any(part in EXCLUDED or part.startswith('.venv') for part in path.relative_to(ROOT).parts):
         continue
     relative = str(path.relative_to(ROOT))
+    if path.name.startswith(('private_', 'ECG_ratings_', 'ECG_blind_pg_', 'manuscript_analysis_archive_')):
+        errors.append(f'Private study output: {relative}')
     if path.suffix in {'.jsonl', '.npy', '.npz', '.mat', '.hea', '.dat', '.dcm', '.pt', '.pth', '.safetensors'}:
         errors.append(f'Unexpected data/weight artifact: {relative}')
-    if path.suffix not in {'.py', '.ipynb', '.md', '.txt', '.json', '.cff', '.yml'}:
+    if path.suffix not in {'.py', '.ipynb', '.md', '.txt', '.json', '.cff', '.yml', '.csv', '.html', '.yaml'}:
         continue
     text = path.read_text()
+    if path.suffix == '.html' and 'const data=REPORT_DATA;' not in text:
+        errors.append(f'Unexpected or populated annotation form: {relative}')
+    if path.suffix == '.csv':
+        import csv
+        headers = set(next(csv.reader(text.splitlines()), []))
+        if headers & {'query_id', 'patient_id', 'study_id', 'admission_id', 'report', 'review_id', 'prompt'}:
+            errors.append(f'Unexpected record-level table: {relative}')
     if SECRET.search(text):
         errors.append(f'Possible credential: {relative}')
     if path.suffix == '.py':

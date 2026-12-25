@@ -53,7 +53,7 @@ With the default run, audit outputs are:
 /path/to/repository/outputs/real_run_001/experiment02_v1/audits/leakage_controls/<cohort>/queries/<query_id>.json
 ```
 
-Per-query JSON includes patient/admission/study IDs, selected references, reverse paths and evidence hashes. Keep these private; they are not blinded-review files. CSV records pass/fail and errors. A global provenance failure writes a non-passing summary and raises. A query failure is logged without deleting or excluding that query; the full audit cannot pass until it is resolved.
+Per-query JSON includes patient/admission/study IDs, selected references, reverse paths and evidence hashes. Keep these private. CSV records pass/fail and errors. A global provenance failure writes a non-passing summary and raises. A query failure is logged without deleting or excluding that query; the full audit cannot pass until it is resolved.
 
 Reports remain at:
 
@@ -77,4 +77,4 @@ These checks establish consistency with the recorded protocol, not complete abse
 
 Select k, graph thresholds, prompts and model settings on validation data. Freeze them before test/external evaluation. Do not use query reports, machine diagnoses or evaluation errors to choose reference cases or rewrite their contexts. Independent stateless generator calls are retained by the existing loaders; the gate does not infer factual correctness from a passing provenance check.
 
-CPU tests use small constructed data and mocked inference. Real checkpoint compatibility and real-data audit passage must still be checked on Biowulf.
+CPU tests use small constructed data and mocked inference. Real checkpoint compatibility and real-data audit passage must still be checked on the compute cluster.

@@ -36,7 +36,7 @@ Default PULSE reports:
 /path/to/repository/outputs/real_run_001/experiment02_v1/context_fit/v1/internal_val/generations/internal_val/pulse/nonthinking_t384/reports.jsonl
 ```
 
-`/path/to/home/...` may be the resolved equivalent on Biowulf; use the notebook's printed path. Calibration detail is in the child `audits/context_fit.json`. Child leakage summaries are in its `audits/leakage_controls/internal_val/` directory.
+`/path/to/home/...` may be the resolved equivalent on the compute cluster; use the notebook's printed path. Calibration detail is in the child `audits/context_fit.json`. Child leakage summaries are in its `audits/leakage_controls/internal_val/` directory.
 
 For each other generator, run BR04B in that generator's established environment, change `MODEL_KEY`, and set `CONTEXT_CONFIG_PATH` to the child config above. This skips calibration and uses the same common caps. Keep `ENABLE_THINKING=False` for the primary comparison. All generators compared in this analysis must use this child run; do not mix original larger-budget results with child results.
 
@@ -48,4 +48,4 @@ For internal test/Shaoxing, first complete that cohort's source query/retrieval/
 
 The update does not alter model context capacity, output-quality criteria or clinical evaluation targets. It does not resolve unsupported clinical assertions made by a generator. Retain independent clinical/finding audits, especially for voltage-based claims from amplitude-normalized images.
 
-CPU tests use mocked inference and token-cost calculations, covering unchanged source protocols/evidence, derived leakage checks, all-arm generation/resume, input-size rejection, impossible budgets and reuse of validation caps on test. The exact LLaVA visual-token calibration and real five-arm pilot must run on Biowulf.
+CPU tests use mocked inference and token-cost calculations, covering unchanged source protocols/evidence, derived leakage checks, all-arm generation/resume, input-size rejection, impossible budgets and reuse of validation caps on test. The exact LLaVA visual-token calibration and real five-arm pilot must run on the compute cluster.

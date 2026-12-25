@@ -100,11 +100,6 @@
     "release_sha256": "b440923beefb799886df832ecc26486ba8729e37c0dfb07f29a870a4382c62f0"
   },
   {
-    "path": "blinded_ecg_review.py",
-    "source_sha256": "82bcf4715fbffdd3ff6d7f699d8335bc5a53b4b12d3ce2b03749ceccd38b0154",
-    "release_sha256": "82bcf4715fbffdd3ff6d7f699d8335bc5a53b4b12d3ce2b03749ceccd38b0154"
-  },
-  {
     "path": "shaoxing_waveform_audit.py",
     "source_sha256": "a6b1917a659b3fd009ffb5951efa68aa98c5b31072c48791f94d88a0df3f7f72",
     "release_sha256": "a6b1917a659b3fd009ffb5951efa68aa98c5b31072c48791f94d88a0df3f7f72"
@@ -260,11 +255,6 @@
     "release_sha256": "3879fc813527eda2544433ab43e6e63c673cf8a2d53ab47aa12562fe60d34dba"
   },
   {
-    "path": "experiment02/BR08B_import_completed_adjudications.ipynb",
-    "source_sha256": "1ba66054bc98e3e5e27edadeb5a00bd11d9948f514059cd1417f37c6d33148f6",
-    "release_sha256": "a977039e5abad2141d07ab10e2e9c8930a052bd692100191ca14765ad08699d6"
-  },
-  {
     "path": "experiment02/test_k_sensitivity_extension.py",
     "source_sha256": "d84596094e541148fb28eb33f841b587d29f27d88758b3c8d57987552de265bd",
     "release_sha256": "d84596094e541148fb28eb33f841b587d29f27d88758b3c8d57987552de265bd"
@@ -278,16 +268,6 @@
     "path": "experiment02/BR03A_audit_retrieval_and_prompt_leakage.ipynb",
     "source_sha256": "731ce2b341ac0897043f7c5a1e176a68a36ce12c2709d7d825437652f5255a05",
     "release_sha256": "36ab7cdd88b210663c5fb60587543443c328d5b338784b5cbbf59e562c553a36"
-  },
-  {
-    "path": "experiment02/test_clinical_review_extension.py",
-    "source_sha256": "903b451dac9438819c9a7813d556f41e2652d8088f2563f10c6d3d85bb64546b",
-    "release_sha256": "903b451dac9438819c9a7813d556f41e2652d8088f2563f10c6d3d85bb64546b"
-  },
-  {
-    "path": "experiment02/BR08C_export_all_adjudication_forms.ipynb",
-    "source_sha256": "1b3f723f198f5d484abbfb56be2e2df9c1af1425d80890b71f80ba0551350a8b",
-    "release_sha256": "187f3c19b94f905393f5185f6ff8654c7bd4fb234cbae59948a64fc99e23bef0"
   },
   {
     "path": "experiment02/generation.py",
@@ -325,16 +305,6 @@
     "release_sha256": "ea0138d9436fef2efc6052ee6e323c98d51d2b2fb7a58dc5fe63e18c63142566"
   },
   {
-    "path": "experiment02/BR09_analyze_single_reviewer_clinical_results.ipynb",
-    "source_sha256": "6980dcd36e079ef578ddd99b7d2326a703a9394d5ff0ff77c111bbfcec9c45fc",
-    "release_sha256": "c18d6d66aea9b1d65b20e9e3bd62e8cda80822e29c4b3f8631cebede4ba853b2"
-  },
-  {
-    "path": "experiment02/BR08D_import_exported_adjudications.ipynb",
-    "source_sha256": "baeae18080cdc386d25aa572cb69ad06ffb1e8d433a200104b23cd70028e6803",
-    "release_sha256": "23b574138aad494c3a50de05d7891b46a348da1bb979d07faa32edc1646b99dc"
-  },
-  {
     "path": "experiment02/LEAKAGE_CONTROLS_README.md",
     "source_sha256": "db4f95dff2d108ae77b876bfee91b094f4c9c6fb544f3b578d504da4881e95b0",
     "release_sha256": "0ad39b3fb80dab6137ed4ddc6e71c11ec0c053dcfa8af9f46c56f0c4b7ca6828"
@@ -345,19 +315,9 @@
     "release_sha256": "789f88e7af4ff9a1a7545a5ad5d527d1f0e48073baf0b32d51c73a4e193e7b5f"
   },
   {
-    "path": "experiment02/test_report_rating_import_notebook.py",
-    "source_sha256": "16626290d2e92bb8fd9a105a1911e66422fa4d7dc323b1fabb5d4f8c8ce8921c",
-    "release_sha256": "865d1c7b9f862db38e32fb7eed5d5c3d6cc3778f3cdf4f646c62b0d71b912c34"
-  },
-  {
     "path": "experiment02/evaluation.py",
     "source_sha256": "98acd0536c38aaa203e74b0d305efeebb455567b26d4160ed15b1106a10dc94f",
     "release_sha256": "98acd0536c38aaa203e74b0d305efeebb455567b26d4160ed15b1106a10dc94f"
-  },
-  {
-    "path": "experiment02/BR08BS_import_shaoxing_adjudications.ipynb",
-    "source_sha256": "2b1fcfb8b9650473bf8e442745eebc9340cee6304f0102932e18a4b01a45ff40",
-    "release_sha256": "a2e426c71e9e11ac6b8f1d44120c869b07a1e86cc88beccf0895baba845824b7"
   },
   {
     "path": "experiment02/test_cxr_recovery_extension.py",
@@ -395,11 +355,6 @@
     "release_sha256": "8e02c3b324c00b5d9ff7917571f4eaebbe0a9e7dc7c2a2345ce6845aa9af5ef2"
   },
   {
-    "path": "experiment02/review.py",
-    "source_sha256": "30fd00dc68247edf1959a23fa3420fd3df501e5567e1a66091edce6843a0648b",
-    "release_sha256": "30fd00dc68247edf1959a23fa3420fd3df501e5567e1a66091edce6843a0648b"
-  },
-  {
     "path": "experiment02/CXR_RECOVERY_README.md",
     "source_sha256": "2c19f5dc6823772e6678050e25ae763cd36cf288e5589687e74cfacaad937f53",
     "release_sha256": "fc98ff8d82266c1e2c83f72d1070e1d0070f86fb00e08bbf60ca99d6c3dec9e5"
@@ -415,16 +370,6 @@
     "release_sha256": "0f35e91fb1c8ad44c30f85b75d0e0312bf6df6a03067e6bdc396640e702319d1"
   },
   {
-    "path": "experiment02/BR07_prepare_single_reviewer_clinical_study.ipynb",
-    "source_sha256": "7273f8bf8ca91bc9b2eb8983dc865d3359bd0d77c6f0c7b7b437f99534fa0002",
-    "release_sha256": "3ed07776ef9e54b71df0ae85f3e20aeaaada5bbfb080985febe26b5c614b5411"
-  },
-  {
-    "path": "experiment02/BR08_single_reviewer_assessment_and_adjudication.ipynb",
-    "source_sha256": "0d6f73ba2399bdc62f6ab9b989ff081f826d17792343275c96c7e10e37f82c73",
-    "release_sha256": "1e2115f5ade754182297b5ab18315b38e0437457d2d8c640f9f2f9f11d841360"
-  },
-  {
     "path": "experiment02/RAD_RECHECK_README.txt",
     "source_sha256": "cf74ec6520db88e0dde4f469960bafde3c9a02f58d5f8b1438980f6308b2b483",
     "release_sha256": "cf74ec6520db88e0dde4f469960bafde3c9a02f58d5f8b1438980f6308b2b483"
@@ -433,11 +378,6 @@
     "path": "experiment02/config.example.json",
     "source_sha256": "cfdbd0479be142c613903b2756f3b98e964613b16ee1a74255eb0c3df293be6d",
     "release_sha256": "10db6150d81e3770b3456cf30dcc5849f7e5eef88d3953d837fe53cfa43ef891"
-  },
-  {
-    "path": "experiment02/SHAOXING_HUMAN_REVIEW_INSTRUCTIONS.txt",
-    "source_sha256": "9b9c6e86938bce5b567884daf8fa9151246cf8e2000c7e1a05e4f00da8aa9929",
-    "release_sha256": "9b9c6e86938bce5b567884daf8fa9151246cf8e2000c7e1a05e4f00da8aa9929"
   },
   {
     "path": "experiment02/test_rendering_audit_extension.py",
@@ -465,11 +405,6 @@
     "release_sha256": "03d0e78a7a871c88a1cc120b677803c368fcafe2f57e3f5e964cf7880635db29"
   },
   {
-    "path": "experiment02/BR08S_create_shaoxing_rating_form.ipynb",
-    "source_sha256": "20c24cf68f1e141ec5d3af6474ce7846817c0561563efe62b10a76d30f99e046",
-    "release_sha256": "f4e8108f177e1b3f10fab1503cf3717f98cd25b17268b38257c358c0c784dbf3"
-  },
-  {
     "path": "experiment02/test_context_fit_extension.py",
     "source_sha256": "2730bfc6bc66106bf392edd27d6473f74a85f380324b52457853515a0416ece4",
     "release_sha256": "2730bfc6bc66106bf392edd27d6473f74a85f380324b52457853515a0416ece4"
@@ -495,11 +430,6 @@
     "release_sha256": "17c93becb956afda861da32155db9359c0e93c12dc88deff1638dde0a483ae47"
   },
   {
-    "path": "experiment02/BR08A_import_completed_report_ratings.ipynb",
-    "source_sha256": "b714592f18dedb6a86b65e3ea8336338478127a750158c372ab19eca49415941",
-    "release_sha256": "49f48252a5a80e2d4b7ae3b3dc3787532560351bb838edb6487ac6f1164fdb81"
-  },
-  {
     "path": "experiment02/K_SENSITIVITY_README.md",
     "source_sha256": "98851ce2ab3436dda83b59526ae6b5e28c3c59bdb56e382978cf131788405a0f",
     "release_sha256": "98851ce2ab3436dda83b59526ae6b5e28c3c59bdb56e382978cf131788405a0f"
@@ -515,29 +445,9 @@
     "release_sha256": "f0e2ad3a12aaf52000c13dd4e54236ca95bc58263f0ea661599d5e8b03300327"
   },
   {
-    "path": "experiment02/clinical_evaluation_plan.md",
-    "source_sha256": "87d33412da38f03cf193c10f821927d90392763666aefbb6fd4f5f07b458fbed",
-    "release_sha256": "8d6e12e632c4cdcbaa98656f37e41eb16707e71a25ed8db94d322e765732fb11"
-  },
-  {
-    "path": "experiment02/test_reference_batch_import.py",
-    "source_sha256": "52f34247e070b4d99f1f582fbdc64b1c61afdae5e2b53fe4d99efee0780764cc",
-    "release_sha256": "52f34247e070b4d99f1f582fbdc64b1c61afdae5e2b53fe4d99efee0780764cc"
-  },
-  {
     "path": "experiment02/BR02A_extract_query_ecg_candidates.ipynb",
     "source_sha256": "563f6aabee4d1cd5a01fccbaf144577cc8bb82e7fc142ac176a86d6fc9524d14",
     "release_sha256": "a3a171371a0993718c3d893b1dd5ee00a7f404452bc55b3f2e8498da05975e2f"
-  },
-  {
-    "path": "experiment02/BR05_evaluate_and_prepare_review.ipynb",
-    "source_sha256": "198b90afcfc1ba51b3f3b101bd118972f79f084e137fa998caf387de060e0108",
-    "release_sha256": "ca8db7d17ecfaa64404cd9c16b61ef45047878148d532c81e565fc31ae478573"
-  },
-  {
-    "path": "experiment02/BR08AS_import_shaoxing_report_ratings.ipynb",
-    "source_sha256": "058dfd1f46a442a0b7f3ee9f0277280d198111868413f2c06ebf4b331e38b84f",
-    "release_sha256": "22e4f7da5d305c968901a3ec7d40c1c9b6ccc268492e88b934efdd646a7ad735"
   },
   {
     "path": "experiment02/BR05A_rendering_provenance_and_within_generator_evaluation.ipynb",
@@ -545,39 +455,14 @@
     "release_sha256": "1452be274d548360d4a99fd09fd36306d177992f35b266b749bb70ff731c0d0a"
   },
   {
-    "path": "experiment02/BR07S_prepare_shaoxing_single_reviewer_package.ipynb",
-    "source_sha256": "1c8460288cae99248e5f5d3ef076987898402820d9560ac719d89cbf448cd601",
-    "release_sha256": "eeb6543a436adbb57ef2c49d997b3bd674e7addd06652014256e39add91aac98"
-  },
-  {
     "path": "experiment02/retrieval_metrics.py",
     "source_sha256": "47505bf26c3b0f22749004d1c382efcf1b61d28490ad66deb0487677bbd28b67",
     "release_sha256": "47505bf26c3b0f22749004d1c382efcf1b61d28490ad66deb0487677bbd28b67"
   },
   {
-    "path": "experiment02/test_reference_import_notebook.py",
-    "source_sha256": "395be5ddd43e258a8f690d2a0ff53211be62639ffaed927cdbe31b6da9b3102a",
-    "release_sha256": "395be5ddd43e258a8f690d2a0ff53211be62639ffaed927cdbe31b6da9b3102a"
-  },
-  {
-    "path": "experiment02/BR07A_import_completed_reference_reviews.ipynb",
-    "source_sha256": "baf777e1b284e50aafe3c5c921bac66dbf0bede69fafb913a25576c9da437dbb",
-    "release_sha256": "30b20ff351e324bcdc1c5e448f578fbac22766d741117b66051ebac7446f7e33"
-  },
-  {
     "path": "experiment02/BR01B_extract_mimic_cxr_candidates.ipynb",
     "source_sha256": "c53393d9119c6f8c40d2d4bae01a59783eaaaeafe1aec252b4e8a73d81787eb3",
     "release_sha256": "eb4e899c6d160287586e99bbb4cd9f270cff2ee5a4c4b487f620e05dc691f832"
-  },
-  {
-    "path": "experiment02/test_adjudication_import_notebook.py",
-    "source_sha256": "ea7bbe5f42c31d448ca445800c86f824b6f4d4017b5e5fa74e2ea4b8994ffbc3",
-    "release_sha256": "c2b6512b5cd05419328c0c38340f0cab4bbe412d3de7554e231e3377427075cb"
-  },
-  {
-    "path": "experiment02/test_clinical_archived_inputs.py",
-    "source_sha256": "e814ec77b4e9f066a0e244bbfa24da8f5dd63ba0170076f38dfa652ef4e23fbe",
-    "release_sha256": "e814ec77b4e9f066a0e244bbfa24da8f5dd63ba0170076f38dfa652ef4e23fbe"
   },
   {
     "path": "experiment02/requirements-cpu.txt",
@@ -618,20 +503,5 @@
     "path": "experiment02/extensions/rendering_audit.py",
     "source_sha256": "82a202666d470048c7b6d263e395cedda1beab8be41232eddacb3331acbf3405",
     "release_sha256": "82a202666d470048c7b6d263e395cedda1beab8be41232eddacb3331acbf3405"
-  },
-  {
-    "path": "experiment02/human_review/import_reference_cases.py",
-    "source_sha256": "bdc9613f5f445de00a39a1b3c5c47160ae514c90b936f200616ded2362eed109",
-    "release_sha256": "63e5bc14d373d7b6a6f3a39458fcc48e6e832d40ec99c7fb0b70c8f3b93e2406"
-  },
-  {
-    "path": "experiment02/clinical_review/workflow.py",
-    "source_sha256": "4d9c4bc27c48712a383cbfd892b98dce59ff78e78a3c9f5dfda36f04cf1f5fe3",
-    "release_sha256": "4d9c4bc27c48712a383cbfd892b98dce59ff78e78a3c9f5dfda36f04cf1f5fe3"
-  },
-  {
-    "path": "experiment02/clinical_review/archived_inputs.py",
-    "source_sha256": "3af9f1ae471e7e9123efb8a32db643197c664ede57e7591f8be0a7bee59f2e69",
-    "release_sha256": "3af9f1ae471e7e9123efb8a32db643197c664ede57e7591f8be0a7bee59f2e69"
   }
 ]

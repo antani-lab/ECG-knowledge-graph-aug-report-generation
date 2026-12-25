@@ -1,7 +1,7 @@
 RAD-DINO processor backend recheck
 
 The original and batch-matched audits returned the same values. This rules out
-batch size as the observed explanation in that recheck. Current Biowulf environment
+batch size as the observed explanation in that recheck. Current cluster environment
 returns BitImageProcessor by default and BitImageProcessorPil for backend='pil'.
 Transformers documentation describes automatic torchvision selection when available:
 https://github.com/huggingface/transformers/blob/main/docs/source/en/image_processors.md
